@@ -1,0 +1,407 @@
+// Mirrors backend/src/chain/abi.js — kept as a separate copy since frontend
+// and backend are independently deployed bundles. In a monorepo setup this
+// would be a shared package instead of two hand-synced copies; flagging
+// that as a real maintenance risk if the contract ABI changes.
+export const revenuePoolAbi = [
+  {
+    type: "function",
+    name: "invest",
+    stateMutability: "nonpayable",
+    inputs: [{ name: "stableAmount", type: "uint256" }],
+    outputs: [],
+  },
+  {
+    type: "function",
+    name: "claim",
+    stateMutability: "nonpayable",
+    inputs: [],
+    outputs: [],
+  },
+  {
+    type: "function",
+    name: "reportRevenueSigned",
+    stateMutability: "nonpayable",
+    inputs: [
+      { name: "amount", type: "uint256" },
+      { name: "memo", type: "bytes32" },
+      { name: "timestamp", type: "uint256" },
+      { name: "nonce", type: "uint256" },
+      { name: "signatures", type: "bytes[]" },
+    ],
+    outputs: [],
+  },
+  {
+    type: "function",
+    name: "emergencyReportRevenue",
+    stateMutability: "nonpayable",
+    inputs: [
+      { name: "amount", type: "uint256" },
+      { name: "memo", type: "bytes32" },
+    ],
+    outputs: [],
+  },
+  {
+    type: "function",
+    name: "addSigner",
+    stateMutability: "nonpayable",
+    inputs: [{ name: "signer", type: "address" }],
+    outputs: [],
+  },
+  {
+    type: "function",
+    name: "removeSigner",
+    stateMutability: "nonpayable",
+    inputs: [{ name: "signer", type: "address" }],
+    outputs: [],
+  },
+  {
+    type: "function",
+    name: "setThreshold",
+    stateMutability: "nonpayable",
+    inputs: [{ name: "_threshold", type: "uint256" }],
+    outputs: [],
+  },
+  {
+    type: "function",
+    name: "disableLegacyReporting",
+    stateMutability: "nonpayable",
+    inputs: [],
+    outputs: [],
+  },
+  {
+    type: "function",
+    name: "signerThreshold",
+    stateMutability: "view",
+    inputs: [],
+    outputs: [{ name: "", type: "uint256" }],
+  },
+  {
+    type: "function",
+    name: "signerCount",
+    stateMutability: "view",
+    inputs: [],
+    outputs: [{ name: "", type: "uint256" }],
+  },
+  {
+    type: "function",
+    name: "signerList",
+    stateMutability: "view",
+    inputs: [{ name: "", type: "uint256" }],
+    outputs: [{ name: "", type: "address" }],
+  },
+  {
+    type: "function",
+    name: "isAuthorizedSigner",
+    stateMutability: "view",
+    inputs: [{ name: "", type: "address" }],
+    outputs: [{ name: "", type: "bool" }],
+  },
+  {
+    type: "function",
+    name: "setFeeConfig",
+    stateMutability: "nonpayable",
+    inputs: [
+      { name: "_feeRecipient", type: "address" },
+      { name: "_feeBps", type: "uint256" },
+    ],
+    outputs: [],
+  },
+  {
+    type: "function",
+    name: "feeRecipient",
+    stateMutability: "view",
+    inputs: [],
+    outputs: [{ name: "", type: "address" }],
+  },
+  {
+    type: "function",
+    name: "feeBps",
+    stateMutability: "view",
+    inputs: [],
+    outputs: [{ name: "", type: "uint256" }],
+  },
+  {
+    type: "function",
+    name: "MAX_FEE_BPS",
+    stateMutability: "view",
+    inputs: [],
+    outputs: [{ name: "", type: "uint256" }],
+  },
+  {
+    type: "function",
+    name: "totalPlatformFeesCollected",
+    stateMutability: "view",
+    inputs: [],
+    outputs: [{ name: "", type: "uint256" }],
+  },
+  {
+    type: "event",
+    name: "FeeConfigUpdated",
+    inputs: [
+      { name: "feeRecipient", type: "address", indexed: false },
+      { name: "feeBps", type: "uint256", indexed: false },
+    ],
+  },
+  {
+    type: "event",
+    name: "PlatformFeeCollected",
+    inputs: [
+      { name: "nonce", type: "uint256", indexed: true },
+      { name: "amount", type: "uint256", indexed: false },
+      { name: "feeRecipient", type: "address", indexed: true },
+    ],
+  },
+  {
+    type: "function",
+    name: "legacyReportingDisabled",
+    stateMutability: "view",
+    inputs: [],
+    outputs: [{ name: "", type: "bool" }],
+  },
+  {
+    type: "event",
+    name: "RevenueVerified",
+    inputs: [
+      { name: "nonce", type: "uint256", indexed: true },
+      { name: "payloadHash", type: "bytes32", indexed: false },
+      { name: "validSignatureCount", type: "uint256", indexed: false },
+      { name: "amount", type: "uint256", indexed: false },
+      { name: "memo", type: "bytes32", indexed: false },
+      { name: "attestedAt", type: "uint256", indexed: false },
+    ],
+  },
+  {
+    type: "event",
+    name: "SignerApprovedRevenue",
+    inputs: [
+      { name: "nonce", type: "uint256", indexed: true },
+      { name: "signer", type: "address", indexed: true },
+    ],
+  },
+  {
+    type: "event",
+    name: "SignerAdded",
+    inputs: [{ name: "signer", type: "address", indexed: true }],
+  },
+  {
+    type: "event",
+    name: "SignerRemoved",
+    inputs: [{ name: "signer", type: "address", indexed: true }],
+  },
+  {
+    type: "function",
+    name: "pending",
+    stateMutability: "view",
+    inputs: [{ name: "", type: "address" }],
+    outputs: [{ name: "", type: "uint256" }],
+  },
+  {
+    type: "function",
+    name: "shares",
+    stateMutability: "view",
+    inputs: [{ name: "", type: "address" }],
+    outputs: [{ name: "", type: "uint256" }],
+  },
+  {
+    type: "function",
+    name: "supplyCap",
+    stateMutability: "view",
+    inputs: [],
+    outputs: [{ name: "", type: "uint256" }],
+  },
+  {
+    type: "function",
+    name: "perInvestorCap",
+    stateMutability: "view",
+    inputs: [],
+    outputs: [{ name: "", type: "uint256" }],
+  },
+  {
+    type: "function",
+    name: "totalShares",
+    stateMutability: "view",
+    inputs: [],
+    outputs: [{ name: "", type: "uint256" }],
+  },
+];
+
+export const b20StablecoinAbi = [
+  {
+    type: "function",
+    name: "approve",
+    stateMutability: "nonpayable",
+    inputs: [
+      { name: "spender", type: "address" },
+      { name: "amount", type: "uint256" },
+    ],
+    outputs: [{ name: "", type: "bool" }],
+  },
+  {
+    type: "function",
+    name: "allowance",
+    stateMutability: "view",
+    inputs: [
+      { name: "owner", type: "address" },
+      { name: "spender", type: "address" },
+    ],
+    outputs: [{ name: "", type: "uint256" }],
+  },
+];
+
+export const secondaryMarketAbi = [
+  {
+    type: "function",
+    name: "list",
+    stateMutability: "nonpayable",
+    inputs: [
+      { name: "cornerToken", type: "address" },
+      { name: "stableToken", type: "address" },
+      { name: "amount", type: "uint256" },
+      { name: "pricePerShare", type: "uint256" },
+    ],
+    outputs: [{ name: "listingId", type: "uint256" }],
+  },
+  {
+    type: "function",
+    name: "buy",
+    stateMutability: "nonpayable",
+    inputs: [{ name: "listingId", type: "uint256" }],
+    outputs: [],
+  },
+  {
+    type: "function",
+    name: "cancel",
+    stateMutability: "nonpayable",
+    inputs: [{ name: "listingId", type: "uint256" }],
+    outputs: [],
+  },
+  {
+    type: "function",
+    name: "setFeeConfig",
+    stateMutability: "nonpayable",
+    inputs: [
+      { name: "_feeRecipient", type: "address" },
+      { name: "_feeBps", type: "uint256" },
+    ],
+    outputs: [],
+  },
+  {
+    type: "function",
+    name: "feeRecipient",
+    stateMutability: "view",
+    inputs: [],
+    outputs: [{ name: "", type: "address" }],
+  },
+  {
+    type: "function",
+    name: "feeBps",
+    stateMutability: "view",
+    inputs: [],
+    outputs: [{ name: "", type: "uint256" }],
+  },
+  {
+    type: "function",
+    name: "owner",
+    stateMutability: "view",
+    inputs: [],
+    outputs: [{ name: "", type: "address" }],
+  },
+  {
+    type: "function",
+    name: "listings",
+    stateMutability: "view",
+    inputs: [{ name: "", type: "uint256" }],
+    outputs: [
+      { name: "seller", type: "address" },
+      { name: "cornerToken", type: "address" },
+      { name: "stableToken", type: "address" },
+      { name: "amount", type: "uint256" },
+      { name: "pricePerShare", type: "uint256" },
+      { name: "status", type: "uint8" },
+    ],
+  },
+  {
+    type: "event",
+    name: "Listed",
+    inputs: [
+      { name: "listingId", type: "uint256", indexed: true },
+      { name: "seller", type: "address", indexed: true },
+      { name: "cornerToken", type: "address", indexed: true },
+      { name: "amount", type: "uint256", indexed: false },
+      { name: "pricePerShare", type: "uint256", indexed: false },
+    ],
+  },
+  {
+    type: "event",
+    name: "Filled",
+    inputs: [
+      { name: "listingId", type: "uint256", indexed: true },
+      { name: "buyer", type: "address", indexed: true },
+      { name: "amount", type: "uint256", indexed: false },
+      { name: "totalPaid", type: "uint256", indexed: false },
+    ],
+  },
+  {
+    type: "event",
+    name: "Cancelled",
+    inputs: [{ name: "listingId", type: "uint256", indexed: true }],
+  },
+];
+
+export const cornerFiRegistryAbi = [
+  {
+    type: "event",
+    name: "BusinessOnboarded",
+    inputs: [
+      { name: "pool", type: "address", indexed: true },
+      { name: "cornerToken", type: "address", indexed: true },
+      { name: "businessOwner", type: "address", indexed: true },
+      { name: "name", type: "string", indexed: false },
+      { name: "category", type: "string", indexed: false },
+      { name: "city", type: "string", indexed: false },
+      { name: "supplyCap", type: "uint256", indexed: false },
+      { name: "perInvestorCap", type: "uint256", indexed: false },
+    ],
+  },
+  {
+    type: "function",
+    name: "onboardBusiness",
+    stateMutability: "nonpayable",
+    inputs: [
+      { name: "businessOwner", type: "address" },
+      { name: "name", type: "string" },
+      { name: "symbol", type: "string" },
+      { name: "category", type: "string" },
+      { name: "city", type: "string" },
+      { name: "salt", type: "bytes32" },
+      { name: "supplyCap", type: "uint256" },
+      { name: "perInvestorCap", type: "uint256" },
+      {
+        name: "policyInitCalls",
+        type: "tuple[]",
+        components: [
+          { name: "selector", type: "bytes4" },
+          { name: "data", type: "bytes" },
+        ],
+      },
+    ],
+    outputs: [
+      { name: "pool", type: "address" },
+      { name: "cornerToken", type: "address" },
+    ],
+  },
+  {
+    type: "function",
+    name: "DEFAULT_SUPPLY_CAP",
+    stateMutability: "view",
+    inputs: [],
+    outputs: [{ name: "", type: "uint256" }],
+  },
+  {
+    type: "function",
+    name: "DEFAULT_INVESTOR_CAP",
+    stateMutability: "view",
+    inputs: [],
+    outputs: [{ name: "", type: "uint256" }],
+  },
+];

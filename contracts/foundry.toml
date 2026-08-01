@@ -1,0 +1,30 @@
+[profile.default]
+src = "src"
+out = "out"
+libs = ["node_modules"]
+solc_version = "0.8.24"
+# Cancun is required — OpenZeppelin's Bytes.sol (pulled in via ReentrancyGuard's
+# and EIP712's dependency chain) uses the mcopy opcode, which only exists from
+# Cancun onward. Base supports Cancun; confirm the target network does too
+# before deploying elsewhere.
+evm_version = "cancun"
+
+remappings = [
+  "@openzeppelin/contracts/=node_modules/@openzeppelin/contracts/",
+]
+
+# Named RPC endpoints so `--rpc-url base_sepolia` / `--rpc-url base_mainnet`
+# work without pasting a URL every time. Values come from environment
+# variables (set via .env.testnet / .env.mainnet — see DEPLOYMENT.md) so no
+# real endpoint or key ever gets committed to this file.
+[rpc_endpoints]
+base_sepolia = "${BASE_SEPOLIA_RPC_URL}"
+base_mainnet = "${BASE_MAINNET_RPC_URL}"
+
+# Contract verification (forge script ... --verify) posts source to Base's
+# block explorer via its Etherscan-compatible API. Separate keys/URLs per
+# network since testnet and mainnet Basescan are different services with
+# different API keys.
+[etherscan]
+base_sepolia = { key = "${BASESCAN_API_KEY}", url = "https://api-sepolia.basescan.org/api", chain = 84532 }
+base_mainnet = { key = "${BASESCAN_API_KEY}", url = "https://api.basescan.org/api", chain = 8453 }
