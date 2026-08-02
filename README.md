@@ -68,7 +68,7 @@ This has gone through several hardening passes since the first build. Current sh
 
 ### Why the backend doesn't write anymore
 
-Earlier versions (when building locally) of this app had backend routes that could record an
+Earlier versions of this app had backend routes that could record an
 "investment" or a "claim" directly into the database on the client's say-so
 (gated behind a `SIMULATE_CHAIN` flag for demo purposes). That flag and every
 route behind it are gone. The only way an investment, claim, or revenue
@@ -108,6 +108,30 @@ corner-coin/
         ├── lib/wallet.js          SIWE sign-in via the injected wallet
         └── pages/                 Home, BusinessDetail, Portfolio, Market, Apply, Admin
 ```
+
+---
+
+## Testing the contracts locally
+
+**Foundry and Hardhat are both supported** against the same `contracts/src/`
+files — use whichever you already have. Foundry compile-checking is used
+throughout this README's development history; if you use **Hardhat**
+instead, see **`contracts/test/README.md`**:
+
+```bash
+cd contracts
+npm install
+npx hardhat test   # 26 passing — invest/caps, the full multi-signer oracle
+                    # flow with real EIP-712 signatures, fees, the secondary
+                    # market's escrow/buy/cancel flow, registry onboarding
+```
+
+Since Base's B20 precompile only exists on Base itself, local tests run
+against mock tokens (`contracts/src/mocks/`) — this proves the contracts'
+own logic is correct, not that the real B20 factory integration is. See
+that doc for the honest boundary between the two, and for a real example of
+a bug this test suite caught (a pricing scale error in `SecondaryMarket`
+that would have made every trade price out ~1,000,000× too high).
 
 ---
 
@@ -164,7 +188,7 @@ frontend's `VITE_*` address env vars to actually exercise the full flow.
 ## Revenue oracle (multi-signer)
 
 This is the most important architectural change in the project. Earlier
-versions (when building locally) trusted a single backend-controlled key to call `reportRevenue()`
+versions trusted a single backend-controlled key to call `reportRevenue()`
 with whatever number it liked — meaning the backend was a single point of
 truth for every dollar this pool ever paid investors against. That's gone.
 

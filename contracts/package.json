@@ -5,5 +5,10 @@
   "description": "CornerFi smart contracts — see DEPLOYMENT.md for deploy instructions",
   "dependencies": {
     "@openzeppelin/contracts": "^5.0.0"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^5.0.0",
+    "hardhat": "^2.29.0",
+    "solc": "^0.8.24"
   }
 }

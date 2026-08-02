@@ -49,10 +49,26 @@ contract SecondaryMarket is ReentrancyGuard, Ownable {
         address seller;
         address cornerToken;
         address stableToken;
-        uint256 amount;
-        uint256 pricePerShare; // in stableToken's smallest unit, per 1 corner-token unit
+        uint256 amount;         // in the corner token's smallest unit
+        uint256 pricePerShare;  // price for one WHOLE corner token, in the
+                                 // stablecoin's smallest unit — e.g. $2.00
+                                 // per share, with both tokens at 6 decimals,
+                                 // is pricePerShare = 2_000000. This used to
+                                 // be documented (and computed) as "price per
+                                 // 1 raw unit," which silently made every
+                                 // trade's totalPrice ~1e6x too large — see
+                                 // PRICE_SCALE below for the fix.
         Status status;
     }
+
+    // Both the corner token and stablecoin run 6 decimals platform-wide
+    // (see CornerFiRegistry.sol's decimals-match comment and
+    // Deploy.s.sol's cUSD decimals) — this constant converts "amount in
+    // raw units × price per whole token" into "total price in raw units"
+    // without that 1e6 scaling error. If either token's decimals ever
+    // diverge from 6, this needs to become a per-listing value instead of
+    // a single constant.
+    uint256 public constant PRICE_SCALE = 1e6;
 
     mapping(uint256 => Listing) public listings;
     uint256 public nextListingId = 1;
@@ -128,7 +144,7 @@ contract SecondaryMarket is ReentrancyGuard, Ownable {
         Listing storage listing = listings[listingId];
         if (listing.status != Status.Open) revert ListingNotOpen();
 
-        uint256 totalPrice = listing.amount * listing.pricePerShare;
+        uint256 totalPrice = (listing.amount * listing.pricePerShare) / PRICE_SCALE;
         uint256 fee = (feeRecipient != address(0) && feeBps > 0) ? (totalPrice * feeBps) / 10_000 : 0;
         uint256 sellerProceeds = totalPrice - fee;
 

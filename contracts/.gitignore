@@ -3,6 +3,10 @@ out/
 cache/
 broadcast/*/*/run-latest.json
 
+# Hardhat build artifacts
+artifacts/
+typechain-types/
+
 # Real secrets — only the .example templates should ever be committed
 .env
 .env.testnet

@@ -273,7 +273,7 @@ export async function buyListing({ listingId, account }) {
     functionName: "listings",
     args: [listingId],
   });
-  const totalPrice = amount * pricePerShare;
+  const totalPrice = (amount * pricePerShare) / 1_000_000n; // matches SecondaryMarket.PRICE_SCALE — see that contract's comment for why
 
   const currentAllowance = await publicClient.readContract({
     address: stableToken,
